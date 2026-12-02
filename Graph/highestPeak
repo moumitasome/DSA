@@ -1,0 +1,46 @@
+class Solution {
+    public int[][] highestPeak(int[][] isWater) {
+
+        int m = isWater.length;
+        int n = isWater[0].length;
+
+        Queue<int[]> q = new ArrayDeque<>();
+        int[][] dir = {{-1,0},{1,0},{0,-1},{0,1}};
+
+        int[][] heights = new int[m][n];
+        boolean[][]  visited = new boolean[m][n];
+
+        for(int i = 0 ; i < m ; i++){
+                Arrays.fill(heights[i], -1);
+        }
+
+        for(int i = 0 ; i < m ; i ++){
+            for(int j = 0 ; j < n ; j++){
+                if(isWater[i][j] == 1 ){
+                    heights[i][j] = 0  ;
+                    q.offer(new int[]{i , j});
+                    visited[i][j] = true;
+                }
+            }
+        }
+
+        while(!q.isEmpty()){
+            int[] curr = q.poll();
+            int r = curr[0];
+            int c = curr[1];
+
+            for(int[] d : dir){
+                int nr = r +d[0];
+                int nc = c + d[1];
+
+                if(nr >= 0 && nr < m && nc >=0 && nc < n && heights[nr][nc] ==-1){
+                    q.offer(new int[]{nr ,nc});
+                    heights[nr][nc] = heights[r][c] +1;
+                    visited[nr][nc]= true;
+                } 
+            }
+        }
+        return heights;
+        
+    }
+}
